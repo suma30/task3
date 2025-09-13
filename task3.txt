@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3 - Responsive Design Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #000;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: #000;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        section {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .quiz-options button {
+            width: 80px;
+            height: 50px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        #joke-box {
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-height: 60px;
+        }
+
+        #joke-box p {
+            margin: 0;
+        }
+
+        button#get-joke {
+            margin-top: 10px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        @media(max-width: 500px){
+            .quiz-options button {
+                width: 60px;
+                height: 40px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Task 3</h1>
+    </header>
+
+    <h2>Responsive Design Example</h2>
+
+    <!-- Quiz Section -->
+    <section>
+        <p><strong>Quiz:</strong> What is 5 + 7?</p>
+        <div class="quiz-options">
+            <button onclick="checkAnswer(10)">10</button>
+            <button onclick="checkAnswer(12)">12</button>
+            <button onclick="checkAnswer(14)">14</button>
+        </div>
+        <p id="result"></p>
+    </section>
+
+    <!-- Joke Section -->
+    <section>
+        <h2>Random Joke Generator</h2>
+        <div id="joke-box">
+            <p></p>
+        </div>
+        <button id="get-joke" onclick="loadJoke()">Get Joke</button>
+    </section>
+
+    <script>
+        // Quiz functionality
+        function checkAnswer(answer) {
+            const result = document.getElementById('result');
+            if(answer === 12){
+                result.textContent = "✅ Correct!";
+                result.style.color = "green";
+            } else {
+                result.textContent = "Wrong answer ❌";
+                result.style.color = "red";
+            }
+        }
+
+        // Fetch random joke
+        async function loadJoke() {
+            try {
+                const response = await fetch('https://v2.jokeapi.dev/joke/Any?type=single');
+                const data = await response.json();
+                document.querySelector('#joke-box p').textContent = data.joke;
+            } catch(error) {
+                document.querySelector('#joke-box p').textContent = "Oops! Couldn't load a joke.";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+
